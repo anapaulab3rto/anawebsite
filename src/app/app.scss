@@ -1,0 +1,44 @@
+.dot-menu {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 40px; /* <--- Aumente aqui para mais espaçamento */
+  z-index: 99;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background-color: #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background-color: transparent;
+  border: 2px solid #f875aa; 
+  transform: scale(1.6);
+  position: relative;
+}
+
+/* O ponto interno do item ativo */
+.dot.active::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background-color: #f875aa;
+  border-radius: 50%;
+}
+
+app-welcome-page, app-home, app-projects, app-hobbies {
+  display: block; /* Essencial para que o ID e o Height funcionem corretamente */
+  height: 100vh;
+}

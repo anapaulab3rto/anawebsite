@@ -1,1 +1,48 @@
-<p>home works!</p>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Poppins:wght@400;600&display=swap"
+  rel="stylesheet" />
+
+<body>
+  <div class="container">
+    <section class="perfil">
+      <img src="assets/images/perfil.jpg" alt="Logo" />
+    </section>
+    <section>
+      <h2>Oi, me chamo Ana</h2>
+      <p>
+        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has
+        been the industry's standard dummy text ever since the 1500s, when an unknown printer took a
+        galley of type and scrambled it to make a type specimen book. It has survived not only five
+        centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It
+        was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum
+        passages, and more recently with desktop publishing software like Aldus PageMaker including
+        versions of Lorem Ipsum
+      </p>
+    </section>
+  </div>
+
+  <div class="interactive-wave-container">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,60 C150,110 350,10 600,60 C850,110 1050,10 1200,60 L2400,60" class="wave-path"></path>
+      <path d="M-1200,60 C-1050,110 -850,10 -600,60 C-350,110 -150,10 0,60" class="wave-path"></path>
+    </svg>
+  </div>
+
+  <h2 class="title">Meus Interesses</h2>
+  <div class="interests-container">
+    @for (item of interests; track item.title) {
+    <div class="interest-circle">
+      <span class="material-symbols-outlined icon">{{ item.icon }}</span>
+      <h3>{{ item.title }}</h3>
+    </div>
+    }
+  </div>
+
+  <div class="wave-divider wave-multiple">
+  <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V120H0Z" class="shape-fill"></path>
+  </svg>
+</div>
+
+</body>

@@ -1,0 +1,188 @@
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background-color: #f9f3ee;
+}
+
+section {
+  width: 50%;
+}
+
+.perfil {
+  display: flex;
+  width: 40%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  align-content: center;
+}
+
+img {
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+$circle-size: 120px;
+$primary-color: #f875aa;
+
+.interests-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  justify-content: center;
+}
+
+.interest-circle {
+  width: $circle-size;
+  height: $circle-size;
+  border: 2px solid $primary-color;
+  border-radius: 50%; // Transforma o quadrado em círculo
+
+  display: flex;
+  align-items: center; // Centraliza verticalmente
+  justify-content: center; // Centraliza horizontalmente
+
+  transition: all 0.3s ease;
+  cursor: default;
+  background-color: #f875aa;
+
+  h3 {
+    font-size: 0.9rem;
+    margin: 0;
+    text-align: center;
+    color: white;
+    padding: 10px; // Garante que o texto não encoste na borda
+    word-break: break-word; // Quebra palavras longas se necessário
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2)
+  }
+}
+
+$wave-color: #f875aa;
+$wave-thickness: 2px;
+
+.interactive-wave-container {
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  margin: 50px 0;
+  cursor: pointer;
+
+  svg {
+    width: 200%; // Espaço para a onda deslizar
+    height: 100%;
+
+    .wave-path {
+      fill: none;
+      stroke: $wave-color;
+      stroke-width: $wave-thickness;
+      stroke-linecap: round;
+
+      // A animação começa pausada
+      animation: moveWave 3s linear infinite;
+      animation-play-state: paused;
+      transition: stroke 0.3s ease;
+    }
+  }
+
+  // Quando o mouse passa no container, a onda se mexe
+  &:hover {
+    .wave-path {
+      animation-play-state: running;
+      stroke: darken($wave-color, 15%); // Escurece um pouco ao interagir
+    }
+  }
+}
+
+@keyframes moveWave {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(50%); // Move exatamente metade da largura do SVG (que é 200%)
+  }
+}
+
+// Animação para a linha parecer "viva"
+@keyframes moveWave {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+$pink-light: #F9CEEE;
+$pink-dark: #f875aa;
+
+.interests-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 35px;
+  justify-content: center;
+  padding: 40px;
+}
+
+.interest-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid $pink-dark; // Borda inicial clara
+  display: flex;
+  flex-direction: column; // Empilha ícone e texto
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  background-color: f875aa;
+
+  .icon {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  h3 {
+    font-size: 0.9rem;
+    color: white;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+    border-color: $pink-dark;
+    background-color: rgba($pink-light, 0.2); // Fundo rosa bem clarinho
+    box-shadow: 0 10px 20px rgba($pink-dark, 0.3); // Sombra rosa
+
+    .icon {
+      transform: translateY(-5px); // Ícone dá um pulinho
+      color: darken($pink-dark, 10%);
+    }
+
+    h3 {
+      color: black;
+    }
+  }
+}
+
